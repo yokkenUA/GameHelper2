@@ -6,6 +6,48 @@ Path of Exile 2. Game patch numbers in the entries refer to the targeted game ve
 Sections marked **For plugin devs** describe newly exposed APIs you can read
 from your own plugins via `Core.*`.
 
+## [3.0.8.1] - 2026-12-18
+
+Fork release based on 3.0.8, built for **Path of Exile 2 1.0.0c**. The
+download no longer bundles plugins: install them from **Settings →
+Plugins → Catalog**.
+
+### Added
+
+- **Settings → Plugins** has two tabs. **Installed** lists your plugins and
+  checks GitHub for new releases; **Update** installs one in place and keeps
+  its settings. **Catalog** lists plugins you can install with one click.
+  The catalog is downloaded from
+  [GHPluginCatalog](https://github.com/yokkenUA/GHPluginCatalog); plugin
+  authors can ask for a listing there.
+- Plugins that do the same job, such as **Atlas** and **Atlas2**, can no
+  longer be enabled together. Enabling one turns the other off and says so;
+  conflicting plugins are marked with **(!)**.
+- New **Settings → Prices** page: one item-price service for all plugins.
+  Prices come from poe.ninja, with poe2scout filling in items poe.ninja does
+  not list (you can turn poe2scout off). Choose the league, or let it follow
+  the current one, and the unit prices are shown in (Exalted, Divine or
+  Chaos). Prices are cached and refreshed on a timer.
+
+### Changed
+
+- The bundled plugins (Atlas2, AutoHotKeyTrigger, Conquerors, HealthBars,
+  LootValue, PickupHelper, PlayerBuffBar, PreloadAlert, Radar,
+  RitualWispAlert) moved to their own GitHub repositories and are installed
+  from the Catalog.
+
+### For plugin devs
+
+- `plugin.json` next to your DLL enables updates: `name`, `version`,
+  `description`, `author`, `repository`, `gameHelper: { min, max }` and
+  `conflicts`. Publish a GitHub release whose tag is the version, with the
+  zip as an asset. `dotnet build -c Release -t:PackPlugin` builds that zip.
+- `Core.Prices` (`GameHelper.Prices.PriceService`) gives prices by name,
+  art or metadata path plus rarity, with the global league and display unit
+  and `Format` for display. Plugins no longer need their own poe.ninja code.
+- `PCore` adds `StartCoroutine`, `DisableToken`, `PluginName` and `Logger`.
+  Plugin DLLs are loaded from memory and are never locked.
+
 ## [3.0.8] - 2026-12-17
 
 ### Fixed
