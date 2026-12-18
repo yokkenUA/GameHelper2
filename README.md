@@ -78,7 +78,7 @@ cimgui.dll
 Plugins\
 ```
 
-The `Plugins` folder should contain the built plugin folders (for example `Plugins\Atlas2\`). Plugins from `GameHelper/plugin-catalog.json` (AutoHotKeyTrigger, HealthBars, LootValue, PickupHelper, PlayerBuffBar, PreloadAlert, RitualWispAlert, Radar) live in their own repositories and are installed from Settings -> Plugins.
+The `Plugins` folder holds the installed plugin folders (for example `Plugins\Radar\`). All plugins live in their own repositories, listed in the plugin catalog ([yokkenUA/GHPluginCatalog](https://github.com/yokkenUA/GHPluginCatalog); a copy ships as `GameHelper/plugin-catalog.json`), and are installed from Settings -> Plugins -> Catalog.
 
 ## Run The Program
 
@@ -106,11 +106,9 @@ The Visual Studio solution builds these projects:
 - `GameHelper` - main overlay executable.
 - `GameOffsets` - game offset/native structure definitions.
 - `Launcher` - launcher/update wrapper copied into the main output folder.
-- `Atlas2` - plugin.
-- `Conquerors` - plugin.
 - `ClickableTransparentOverlay` - third-party overlay library.
 
-Additional folders such as `Plugins/SamplePluginTemplate` and `Plugins/WorldDrawing` are present in the repository but are not included in the solution build by default.
+`Plugins/SamplePluginTemplate` is the starting point for a new plugin; it is not part of the solution build. To work on a catalog plugin, clone its repository into `Plugins/<Name>` (git-ignored) and build its `.csproj`.
 
 ## Why Rebuild The Whole Solution
 

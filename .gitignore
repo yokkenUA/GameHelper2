@@ -18,14 +18,10 @@ Plugins/RitualHelper
 Plugins/SekhemaHelper
 Plugins/StashUtility
 
-# Plugins released from their own repos (see GameHelper/plugin-catalog.json); a nested clone is not part of this repo
-Plugins/AutoHotKeyTrigger/
-Plugins/HealthBars/
-Plugins/LootValue/
-Plugins/PickupHelper/
-Plugins/PlayerBuffBar/
-Plugins/PreloadAlert/
-Plugins/RitualWispAlert/
-Plugins/Radar/
+# Plugins live in their own repos (see GameHelper/plugin-catalog.json); a nested clone under
+# Plugins/<Name> is not part of this repo. Only the template and the shared build targets are.
+Plugins/*
+!Plugins/SamplePluginTemplate/
+!Plugins/Directory.Build.targets
 
 POE2Radar

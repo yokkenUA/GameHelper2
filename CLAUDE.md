@@ -9,7 +9,7 @@ GameHelper2 is a Windows x64 .NET 10 overlay for Path of Exile 2. It attaches to
 ## Build & run
 
 - **Target:** `net10.0-windows`, `win-x64`, `PlatformTarget=x64` (solution platform is shown as `Any CPU` but output is always x64). Requires the **.NET 10 SDK** (Desktop Runtime alone is not enough).
-- **Always build the whole solution**, not individual projects. `Launcher` and each plugin have `AfterTargets="Build"` MSBuild `Copy` steps that stage their DLLs/assets into the GameHelper output folder. Building just `GameHelper` produces an app with no launcher and no plugins.
+- **Always build the whole solution**, not individual projects. `Launcher` has an `AfterTargets="Build"` MSBuild `Copy` step that stages it into the GameHelper output folder (plugins do the same when built from a clone under `Plugins/<Name>`). Building just `GameHelper` produces an app with no launcher. Plugins are not in the solution: install them from the catalog, or clone and build them.
 
 ```powershell
 dotnet build GameOverlay.sln -c Release       # or -c Debug while developing
@@ -88,4 +88,4 @@ See the `patch-day-offset-recovery` and `ghidra-mcp-setup` entries in Claude mem
 
 - File-scoped `using` inside the namespace block, XML doc comments, `// <copyright>` header on each file. Nullable enabled; `1591` (missing-doc) warning suppressed.
 - Code comments referencing `F-0xx` / audit findings point to a prior security/correctness audit — preserve the reasoning when touching that code (e.g. the no-`Environment.Exit` rule in `Program.cs`, the ALC unload dance in `PManager`).
-- Only some plugins are in `GameOverlay.sln`. `Plugins/Atlas` is its own separate solution (`Atlas.sln`). `SamplePluginTemplate` and `WorldDrawing` exist in the repo but aren't built by the main solution by default.
+- No plugin is in `GameOverlay.sln`: every plugin is a separate repo from the catalog (cloned into `Plugins/<Name>`, which `.gitignore` ignores — only `Plugins/SamplePluginTemplate` and `Plugins/Directory.Build.targets` are tracked). `SamplePluginTemplate` is not built by the solution.

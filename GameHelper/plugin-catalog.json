@@ -7,11 +7,25 @@
       "description": "Atlas overlay: map labels, content search and routes, Expedition, Ritual, hideouts and factions."
     },
     {
+      "repository": "https://github.com/yokkenUA/Atlas2",
+      "plugin": "Atlas2",
+      "name": "Atlas2",
+      "author": "Gordin",
+      "description": "Atlas map overlay: node labels, content and biome markers, search, Ritual features and hideout rewards."
+    },
+    {
       "repository": "https://github.com/yokkenUA/AutoHotKeyTrigger",
       "plugin": "AutoHotKeyTrigger",
       "name": "AutoHotKeyTrigger",
       "author": "Gordin",
       "description": "Runs configurable hotkey and autoquit rules from game state conditions."
+    },
+    {
+      "repository": "https://github.com/yokkenUA/Conquerors",
+      "plugin": "Conquerors",
+      "name": "Conquerors",
+      "author": "Gordin",
+      "description": "Compare a Conquerors battle with your troops and see suggested placements on the army screen."
     },
     {
       "repository": "https://github.com/yokkenUA/HealthBars",
