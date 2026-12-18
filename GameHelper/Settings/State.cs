@@ -9,6 +9,7 @@ namespace GameHelper.Settings
     using ClickableTransparentOverlay;
     using ClickableTransparentOverlay.Win32;
     using GameHelper.Localization;
+    using GameHelper.Prices;
     using GameHelper.RemoteEnums;
     using GameHelper.RemoteEnums.Entity;
     using Newtonsoft.Json;
@@ -338,5 +339,40 @@ namespace GameHelper.Settings
         ///     How many consecutive invalid frames before an entity is removed.
         /// </summary>
         public int StaleEntityFrameThreshold = 120;
+
+        // ── Prices (poe.ninja, shared by all plugins) ──
+
+        /// <summary>
+        ///     Gets or sets the poe.ninja league prices are loaded for. Empty = not chosen yet (automatic).
+        ///     Only the Prices page and the price service write it; plugins never do.
+        /// </summary>
+        public string PriceLeague = string.Empty;
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether the user picked <see cref="PriceLeague"/> in the combo
+        ///     (it is then never switched automatically).
+        /// </summary>
+        public bool PriceLeaguePinned = false;
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether <see cref="PriceLeague"/> is a hand-typed name.
+        /// </summary>
+        public bool PriceUseCustomLeague = false;
+
+        /// <summary>
+        ///     Gets or sets the unit prices are displayed in.
+        /// </summary>
+        public PriceUnit PriceDisplayUnit = PriceUnit.Exalted;
+
+        /// <summary>
+        ///     Gets or sets how often prices are downloaded, in minutes (clamped to 5..240 when read).
+        /// </summary>
+        public int PriceRefreshMinutes = 60;
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether poe2scout is used as a second price source
+        ///     (it only fills items poe.ninja does not list).
+        /// </summary>
+        public bool PriceUseScout = true;
     }
 }

@@ -41,6 +41,7 @@
     <EmbeddedResource Include="Data\WorldAreaNames.tsv" />
     <EmbeddedResource Include="Data\WorldAreaTags.json" />
     <EmbeddedResource Include="Data\MonsterCategories.tsv" />
+    <EmbeddedResource Include="Data\metaArt.json" />
   </ItemGroup>
 
   <ItemGroup>

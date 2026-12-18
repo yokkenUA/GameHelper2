@@ -37,6 +37,16 @@ python tools/export_skill_icons.py $game --check
 dotnet build GameOverlay.sln -c Release
 ```
 
+## Price key table (metaArt.json)
+
+`Data/metaArt.json` maps the last segment of an item's metadata path to the art id poe.ninja prices it by. Core pricing (`Core.Prices`) embeds it. Regenerate it on patch day with [the generator](../../tools/gen_metaart.py), then rebuild:
+
+```powershell
+python tools/gen_metaart.py --root <dir containing dump_dat.py and game_dat>
+```
+
+`dump_dat.py` and `game_dat/` (a fresh `BaseItemTypes.tsv` dump of the current patch) are external, untracked prerequisites that live outside this repository, so `--root` (or the environment variable `GH_GAME_DATA_ROOT`) is required. Review the diff: a stale dump silently bridges the wrong items.
+
 ## Sources and conventions
 
 The original area TSV identified `extract_worldareas_dat.py` as its source. The old category TSV credited `pathofexile-dat`. The repository exporter replaces both workflows. It hashes lowercase paths with MurmurHash64A, looks up the bundle and byte range in the index, and uses pyooz to decompress the relevant chunks. All tables below are the base English `Data/Balance/<table>.datc64` files.

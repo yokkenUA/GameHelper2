@@ -9,9 +9,11 @@ namespace GameHelper
     using System.IO;
     using System.Reflection;
     using System.Diagnostics;
+    using System.Threading;
     using Coroutine;
     using CoroutineEvents;
     using GameHelper.Cache;
+    using GameHelper.Prices;
     using ImGuiNET;
     using RemoteObjects;
     using Settings;
@@ -28,6 +30,8 @@ namespace GameHelper
         ///     Gets the GameHelper version.
         /// </summary>
         private static string version = null!;
+
+        private static readonly Lazy<PriceService> PricesLazy = new(() => new PriceService(), LazyThreadSafetyMode.ExecutionAndPublication);
 
         /// <summary>
         ///     Gets the GameHelper Overlay.
@@ -58,6 +62,12 @@ namespace GameHelper
         ///     Gets the GameHelper settings.
         /// </summary>
         public static State GHSettings { get; } = JsonHelper.CreateOrLoadJsonFile<State>(State.CoreSettingFile);
+
+        /// <summary>
+        ///     Gets the poe.ninja price service (one global league and display unit). Created on first use;
+        ///     nothing is downloaded until a lookup or the Prices settings page activates it.
+        /// </summary>
+        public static PriceService Prices => PricesLazy.Value;
 
         /// <summary>
         ///     Gets a value indicating whether the GameHelper settings window is currently open.
@@ -148,6 +158,7 @@ namespace GameHelper
             CoroutineHandler.Start(UpdateCullData(), priority: int.MaxValue);
             CoroutineHandler.Start(UpdateRotationSelectorData(), priority: int.MaxValue);
             CoroutineHandler.Start(UpdateRotatorHelperData(), priority: int.MaxValue);
+            CoroutineHandler.Start(PricesTick());
         }
 
         /// <summary>
@@ -156,6 +167,10 @@ namespace GameHelper
         internal static void Dispose()
         {
             Process.Close(false);
+            if (PricesLazy.IsValueCreated)
+            {
+                PricesLazy.Value.Shutdown();
+            }
         }
 
         /// <summary>
@@ -201,6 +216,30 @@ namespace GameHelper
                 yield return new Wait(Process.OnStaticAddressFound);
                 GameCull.Address = Process.StaticAddresses["GameCullSize"];
                 GameScale.Refresh();
+            }
+        }
+
+        /// <summary>
+        ///     Co-routine that drives the price service (render thread). Does nothing until the
+        ///     service was created and activated, so GameHelper without a pricing user stays silent.
+        /// </summary>
+        /// <returns>co-routine IWait.</returns>
+        private static IEnumerator<Wait> PricesTick()
+        {
+            while (true)
+            {
+                yield return new Wait(0.5d);
+                if (PricesLazy.IsValueCreated)
+                {
+                    try
+                    {
+                        PricesLazy.Value.Tick();
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error("Price tick failed.", ex, "Prices");
+                    }
+                }
             }
         }
 

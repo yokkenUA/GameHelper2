@@ -126,6 +126,7 @@ namespace GameHelper.Settings
             ImGui.PopStyleColor();
 
             DrawNavigationItem(GeneralPageId, L.T("settings.tabs.general", "General"));
+            DrawNavigationItem(PricesPageId, L.T("settings.tabs.prices", "Prices"));
             DrawNavigationItem(PluginManagerPageId, PluginsNavigationLabel());
 
             ImGui.Separator();
@@ -174,6 +175,12 @@ namespace GameHelper.Settings
                 return;
             }
 
+            if (selectedSettingsPage == PricesPageId)
+            {
+                DrawPricesPage();
+                return;
+            }
+
             if (selectedSettingsPage == PluginManagerPageId)
             {
                 DrawPluginManager();
@@ -198,7 +205,7 @@ namespace GameHelper.Settings
 
         private static void EnsureSelectedSettingsPage(IReadOnlyCollection<PluginContainer> enabledPlugins)
         {
-            if (selectedSettingsPage == GeneralPageId || selectedSettingsPage == PluginManagerPageId)
+            if (selectedSettingsPage == GeneralPageId || selectedSettingsPage == PricesPageId || selectedSettingsPage == PluginManagerPageId)
             {
                 return;
             }
