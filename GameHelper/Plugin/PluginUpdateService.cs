@@ -227,6 +227,11 @@ namespace GameHelper.Plugin
         /// <summary>Downloads the current plugin catalog and checks every source (new catalog entries too).</summary>
         internal static void CheckAll()
         {
+            if (string.Equals(Core.GHSettings.PluginCatalogUrl, PluginCatalog.LegacyDefaultUrl, StringComparison.OrdinalIgnoreCase))
+            {
+                Core.GHSettings.PluginCatalogUrl = PluginCatalog.DefaultUrl;
+            }
+
             var url = Core.GHSettings.PluginCatalogUrl;
             if (!string.IsNullOrWhiteSpace(url))
             {

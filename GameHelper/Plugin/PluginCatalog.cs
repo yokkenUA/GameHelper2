@@ -45,7 +45,10 @@ namespace GameHelper.Plugin
         public const string FileName = "plugin-catalog.json";
 
         /// <summary>Default location of the current catalog.</summary>
-        public const string DefaultUrl = "https://raw.githubusercontent.com/yokkenUA/GameHelper2/main/GameHelper/plugin-catalog.json";
+        public const string DefaultUrl = "https://raw.githubusercontent.com/yokkenUA/GHPluginCatalog/main/plugin-catalog.json";
+
+        /// <summary>The previous default URL; a setting still holding it is moved to <see cref="DefaultUrl" />.</summary>
+        internal const string LegacyDefaultUrl = "https://raw.githubusercontent.com/yokkenUA/GameHelper2/main/GameHelper/plugin-catalog.json";
 
         private const long MaxCatalogBytes = 1024 * 1024;
 
