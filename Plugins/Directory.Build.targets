@@ -60,11 +60,21 @@
 
   <!--
     dotnet build -c Release -t:PackPlugin
-    Builds the plugin and zips what it staged into GameHelper's Plugins/<Name> folder (minus config/
-    and .pdb) as bin/<Name>-<version>.zip, laid out as <Name>/<Name>.dll - the archive the plugin
-    manager installs. Attach it to a GitHub release whose tag is the version (e.g. v1.2.0).
+    Builds the plugin and zips what the build staged into GameHelper's Plugins/<Name> folder (minus
+    config/, .pdb and .log) as bin/<Name>-<version>.zip, laid out as <Name>/<Name>.dll - the archive
+    the plugin manager installs. Attach it to a GitHub release whose tag is the version (e.g. v1.2.0).
+    Only when PackPlugin is requested, everything in that staged folder except config/ is deleted
+    first, so runtime files the plugin wrote there (caches, logs, downloaded icons) are not packed.
+    A normal build deletes nothing.
   -->
-  <Target Name="PackPlugin" DependsOnTargets="Build" Condition="'$(Fork)' != 'Legacy'">
+  <Target Name="_PluginPackCleanStage" Condition="'$(Fork)' != 'Legacy'">
+    <ItemGroup>
+      <_StaleStageFiles Include="$(_PluginGameHelperDir)\**\*" Exclude="$(_PluginGameHelperDir)\config\**" />
+    </ItemGroup>
+    <Delete Files="@(_StaleStageFiles)" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="PackPlugin" DependsOnTargets="_PluginPackCleanStage;Build" Condition="'$(Fork)' != 'Legacy'">
     <PropertyGroup>
       <_PackManifestText Condition="Exists('$(_PluginManifestPath)')">$([System.IO.File]::ReadAllText('$(_PluginManifestPath)'))</_PackManifestText>
       <_PackVersion>$([System.Text.RegularExpressions.Regex]::Match('$(_PackManifestText)', '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</_PackVersion>
@@ -73,7 +83,7 @@
       <_PackZip>$(MSBuildProjectDirectory)\bin\$(ProjectName)-$(_PackVersion).zip</_PackZip>
     </PropertyGroup>
     <ItemGroup>
-      <_PackFiles Include="$(_PluginGameHelperDir)\**\*" Exclude="$(_PluginGameHelperDir)\config\**;$(_PluginGameHelperDir)\**\*.pdb" />
+      <_PackFiles Include="$(_PluginGameHelperDir)\**\*" Exclude="$(_PluginGameHelperDir)\config\**;$(_PluginGameHelperDir)\**\*.pdb;$(_PluginGameHelperDir)\**\*.log" />
     </ItemGroup>
     <RemoveDir Directories="$(_PackRoot)" />
     <Copy SourceFiles="@(_PackFiles)" DestinationFiles="@(_PackFiles->'$(_PackRoot)\$(ProjectName)\%(RecursiveDir)%(Filename)%(Extension)')" />

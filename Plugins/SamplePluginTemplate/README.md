@@ -59,6 +59,10 @@ its declared range is only **marked** in the plugin list, never blocked.
    This writes `bin/<YourName>-<version>.zip`, laid out as `<YourName>/<YourName>.dll` plus
    `plugin.json`, `Localization/` and anything else your build stages. It is exactly what the
    plugin manager installs.
+
+   Packing first deletes everything in GameHelper's output `Plugins/<YourName>` folder except
+   `config/` and rebuilds it, so files your plugin wrote at runtime (caches, logs, downloads) do
+   not end up in the archive. A normal build never deletes anything.
 3. Commit, then create a GitHub release whose **tag is the version** (for example `v1.0.0`) and
    attach the zip to it. GameHelper offers an update whenever your latest release has a tag the
    user has not installed yet.

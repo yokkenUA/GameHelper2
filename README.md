@@ -78,14 +78,7 @@ cimgui.dll
 Plugins\
 ```
 
-The `Plugins` folder should contain the built plugin folders:
-
-```text
-Plugins\AutoHotKeyTrigger\
-Plugins\HealthBars\
-Plugins\PreloadAlert\
-Plugins\Radar\
-```
+The `Plugins` folder should contain the built plugin folders (for example `Plugins\Atlas2\`). Plugins from `GameHelper/plugin-catalog.json` (AutoHotKeyTrigger, HealthBars, LootValue, PickupHelper, PlayerBuffBar, PreloadAlert, RitualWispAlert, Radar) live in their own repositories and are installed from Settings -> Plugins.
 
 ## Run The Program
 
@@ -113,10 +106,9 @@ The Visual Studio solution builds these projects:
 - `GameHelper` - main overlay executable.
 - `GameOffsets` - game offset/native structure definitions.
 - `Launcher` - launcher/update wrapper copied into the main output folder.
-- `AutoHotKeyTrigger` - plugin.
-- `HealthBars` - plugin.
-- `PreloadAlert` - plugin.
-- `Radar` - plugin and plugin assets.
+- `Atlas2` - plugin.
+- `Conquerors` - plugin.
+- `ClickableTransparentOverlay` - third-party overlay library.
 
 Additional folders such as `Plugins/SamplePluginTemplate` and `Plugins/WorldDrawing` are present in the repository but are not included in the solution build by default.
 
