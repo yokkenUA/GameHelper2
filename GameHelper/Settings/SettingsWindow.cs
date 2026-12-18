@@ -290,7 +290,8 @@ namespace GameHelper.Settings
             }
 
             var catalogCount = CountUninstalledPluginSources();
-            if (ImGui.BeginTabItem(L.F("settings.plugin.tab.installed", "Installed ({0})", PManager.Plugins.Count) + "###PluginTabInstalled"))
+            var installedCount = PManager.Plugins.Count + GetPendingRestartPluginNames().Length;
+            if (ImGui.BeginTabItem(L.F("settings.plugin.tab.installed", "Installed ({0})", installedCount) + "###PluginTabInstalled"))
             {
                 DrawInstalledPlugins();
                 ImGui.EndTabItem();
@@ -333,6 +334,17 @@ namespace GameHelper.Settings
                 ImGui.PushStyleColor(ImGuiCol.Text, ImGuiTheme.TextMuted);
                 ImGui.TextUnformatted(pluginReloadStatus);
                 ImGui.PopStyleColor();
+            }
+
+            var pendingRestart = GetPendingRestartPluginNames();
+            if (pendingRestart.Length > 0)
+            {
+                ImGui.TextColored(
+                    UpdateAvailableColor,
+                    L.F(
+                        "settings.plugin.restart_banner",
+                        "Restart GameHelper to finish updating: {0}",
+                        string.Join(", ", pendingRestart)));
             }
 
             ImGui.Spacing();
@@ -424,6 +436,11 @@ namespace GameHelper.Settings
                 {
                     SetPluginEnabled(container, enabled);
                 }
+            }
+
+            foreach (var name in pendingRestart)
+            {
+                DrawPendingRestartRow(name);
             }
 
             ImGui.EndTable();
